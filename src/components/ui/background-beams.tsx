@@ -105,10 +105,10 @@ export const BackgroundBeams = React.memo(
                 y1="0%"
                 y2="100%"
               >
-                <stop stopColor="#FF0000" stopOpacity="0.4"></stop>
-                <stop stopColor="#FF0000"></stop>
+                <stop stopColor="#0369A1" stopOpacity="0.45"></stop>
+                <stop stopColor="#0369A1"></stop>
                 <stop offset="32.5%" stopColor="#FFFFFF"></stop>
-                <stop offset="100%" stopColor="#FF6347" stopOpacity="0.4"></stop>
+                <stop offset="100%" stopColor="#075985" stopOpacity="0.45"></stop>
               </linearGradient>
             ))}
 

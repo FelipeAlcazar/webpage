@@ -96,8 +96,8 @@ export const TechnologyFilter: React.FC<TechnologyFilterProps> = ({
                 className={cn(
                   "px-4 py-1 text-xs font-semibold rounded-lg transition-all duration-200 focus:outline-none",
                   sortOrder === option.value
-                    ? "bg-red-500 text-white shadow-md scale-105"
-                    : "bg-transparent text-gray-700 hover:bg-red-100"
+                    ? "bg-sky-600 text-white shadow-md scale-105"
+                    : "bg-transparent text-gray-700 hover:bg-sky-100"
                 )}
                 style={{ marginRight: idx !== arr.length - 1 ? 4 : 0 }}
               >
@@ -118,8 +118,8 @@ export const TechnologyFilter: React.FC<TechnologyFilterProps> = ({
                   "flex flex-col items-center justify-center p-4 rounded-2xl border-2 transition-all duration-300 ease-in-out transform hover:scale-105 shadow-lg hover:shadow-xl",
                   "w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28",
                   {
-                    "bg-red-500 border-red-500 scale-105": isSelected,
-                    "bg-white border-gray-300 hover:border-red-400": !isSelected,
+                    "bg-sky-600 border-sky-600 scale-105": isSelected,
+                    "bg-white border-gray-300 hover:border-sky-400": !isSelected,
                   }
                 )}
                 title={tech.displayName || tech.name}
@@ -159,7 +159,7 @@ export const TechnologyFilter: React.FC<TechnologyFilterProps> = ({
               onClick={toggleShowAll}
               className={cn(
                 "flex items-center gap-2 px-5 py-2 rounded-xl font-semibold shadow transition-all duration-300 border-2",
-                "bg-white border-red-400 text-red-500 hover:bg-red-50 hover:border-red-500 hover:text-red-600 focus:outline-none focus:ring-2 focus:ring-red-300"
+                "bg-white border-sky-400 text-sky-600 hover:bg-sky-50 hover:border-sky-600 hover:text-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-300"
               )}
             >
               {showAll ? 'Ver menos' : `Ver más (${technologies.length - 6} más)`}

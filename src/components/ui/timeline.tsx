@@ -78,7 +78,7 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
               height: heightTransform,
               opacity: opacityTransform,
             }}
-            className="absolute inset-x-0 top-0  w-[2px] bg-gradient-to-t from-red-500 via-red-500 to-white from-[0%] via-[10%] to-[100%] rounded-full"
+            className="absolute inset-x-0 top-0  w-[2px] bg-gradient-to-t from-sky-600 via-sky-600 to-white from-[0%] via-[10%] to-[100%] rounded-full"
           />
         </div>
       </div>

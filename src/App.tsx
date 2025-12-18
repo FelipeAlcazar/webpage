@@ -83,7 +83,7 @@ const App: React.FC = () => {
 
   return (
     <div className="App h-full">
-      <ShineBorder className="relative z-10 p-4 w-full h-screen flex justify-center items-center" borderWidth={3} color="#ff0000">
+  <ShineBorder className="relative z-10 p-4 w-full h-screen flex justify-center items-center" borderWidth={3} color="#0284c7">
         <BackgroundBeams className="absolute inset-0 z-0" />
         <div className="relative z-10 flex flex-col justify-center items-center min-h-full">
           <div className="flex-grow flex flex-col justify-center items-center lg:flex-row">
@@ -96,7 +96,7 @@ const App: React.FC = () => {
             />
             <WordPullUp
               words="Felipe Alcázar"
-              className="text-red-500 text-5xl sm:text-6xl md:text-7xl lg:text-7xl xl:text-8xl select-none leading-tight sm:leading-snug md:leading-normal lg:leading-relaxed xl:leading-loose mt-4 lg:mt-0 lg:ml-2 font-semibold italic opacity-75"
+              className="text-sky-600 text-5xl sm:text-6xl md:text-7xl lg:text-7xl xl:text-8xl select-none leading-tight sm:leading-snug md:leading-normal lg:leading-relaxed xl:leading-loose mt-4 lg:mt-0 lg:ml-2 font-semibold italic opacity-75"
             />
             </div>
           </div>
@@ -119,16 +119,16 @@ const App: React.FC = () => {
           </Dock>
         </div>
       </ShineBorder>
-      <section className="relative min-h-screen flex flex-col justify-center bg-gray-100 overflow-hidden m-0 p-4 sm:p-6 xl:p-12">
+  <section className="relative min-h-screen flex flex-col justify-center bg-gray-100 overflow-hidden m-0 p-4 sm:p-6 xl:p-12">
         <div className="w-full max-w-6xl mx-auto px-4 md:px-6 pt-4">
           <div className="flex flex-col lg:flex-row items-center justify-center">
             <BlurFade inView={true} delay={0.2}>
             <div className="text-center lg:text-left lg:w-3/4 p-4 lg:p-8 lg:my-4">
             <p className="text-2xl lg:text-3xl text-black">
-              Mi nombre es <span className="text-red-500 font-semibold italic">Felipe Alcázar Gómez</span>.<br/><br/>
-              Tengo <span className="text-red-500 font-semibold italic">{age} años</span>, vivo en Ciudad Real y soy <span className="text-red-500 font-semibold italic">Ingeniero Informático</span>.<br/><br/>
-              Destaco por mi <span className="text-red-500 font-semibold italic">proactividad</span>, por estar siempre listo para trabajar en <span className="text-red-500 font-semibold italic">equipo</span> como se debe, con incansables ganas de <span className="text-red-500 font-semibold italic">aprender</span>.<br/><br/>
-              Aquí podrás encontrar toda la información sobre mi <span className="text-red-500 font-semibold italic">formación</span> académica, <span className="text-red-500 font-semibold italic">experiencia</span> profesional y <span className="text-red-500 font-semibold italic">proyectos</span> personales.<br/><br/>
+              Mi nombre es <span className="text-sky-600 font-semibold italic">Felipe Alcázar Gómez</span>.<br/><br/>
+              Tengo <span className="text-sky-600 font-semibold italic">{age} años</span>, vivo en Ciudad Real y soy <span className="text-sky-600 font-semibold italic">Ingeniero Informático</span>.<br/><br/>
+              Destaco por mi <span className="text-sky-600 font-semibold italic">proactividad</span>, por estar siempre listo para trabajar en <span className="text-sky-600 font-semibold italic">equipo</span> como se debe, con incansables ganas de <span className="text-sky-600 font-semibold italic">aprender</span>.<br/><br/>
+              Aquí podrás encontrar toda la información sobre mi <span className="text-sky-600 font-semibold italic">formación</span> académica, <span className="text-sky-600 font-semibold italic">experiencia</span> profesional y <span className="text-sky-600 font-semibold italic">proyectos</span> personales.<br/><br/>
               ¡Espero que te guste!
             </p>
           </div>
@@ -195,7 +195,7 @@ const App: React.FC = () => {
           </div>
         </div>
       </section>
-      <footer className="bg-red-500 text-white py-4 mt-auto">
+  <footer className="bg-sky-600 text-white py-4 mt-auto">
         <div className="container mx-auto text-center">
           <a href="mailto:felipeatle@hotmail.com" className="block mb-2 text-sm">felipeatle@hotmail.com</a>
           <p className="text-sm mb-2">+34 645 731 980</p>
