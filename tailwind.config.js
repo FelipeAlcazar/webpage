@@ -109,6 +109,14 @@ module.exports = {
             opacity: '0'
           }
         },
+        'slot-blink': {
+          '0%, 100%': { opacity: '0.7' },
+          '50%': { opacity: '0.15' }
+        },
+        'letter-in': {
+          '0%': { opacity: '0', transform: 'translateY(18px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' }
+        },
         shine: {
           '0%': {
             'background-position': '0% 0%'
@@ -125,6 +133,8 @@ module.exports = {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         meteor: 'meteor 5s linear infinite',
+        'slot-blink': 'slot-blink 1.3s ease-in-out infinite',
+        'letter-in': 'letter-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both',
         shine: 'shine var(--duration) infinite linear'
       }
     }

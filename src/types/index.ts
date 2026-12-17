@@ -28,3 +28,20 @@ export interface TechnologyFilterProps {
   onFilterChange: (selectedTechnologies: string[]) => void;
   className?: string;
 }
+
+export interface Experience {
+  id: string;
+  company: string;
+  logo: string;
+  logoAlt: string;
+  role: string;
+  /** Fecha de inicio en formato YYYY-MM-DD. Solo cuentan el año y el mes. */
+  startDate: string;
+  /** Fecha de fin en formato YYYY-MM-DD. Si se omite, el puesto es el actual. */
+  endDate?: string;
+  /** Una frase que situa el puesto. */
+  context: string;
+  /** Lo concreto que se hizo. Se muestra como lista. */
+  highlights: string[];
+  url: string;
+}
