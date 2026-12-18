@@ -110,10 +110,13 @@ const App: React.FC = () => {
             <DraggableHeadline
               arenaRef={heroArenaRef}
               label="Hola, soy Felipe Alcázar"
+              // La transparencia va en el color, no con `opacity-*`: Safari pinta una
+              // letra con opacidad en una capa del tamano de su caja y corta lo que
+              // sobresale de la cursiva.
               segments={[
-                { text: "Hola, ", className: "text-black opacity-75" },
-                { text: "soy ", className: "text-black opacity-75" },
-                { text: "Felipe Alcázar", className: "text-sky-600 font-semibold italic opacity-75", entrance: "impact" },
+                { text: "Hola, ", className: "text-black/75" },
+                { text: "soy ", className: "text-black/75" },
+                { text: "Felipe Alcázar", className: "text-sky-600/75 font-semibold italic", entrance: "impact" },
               ]}
               className="px-4 text-center text-5xl sm:text-6xl md:text-7xl lg:text-7xl xl:text-8xl leading-tight sm:leading-snug md:leading-normal lg:leading-relaxed xl:leading-loose lg:text-left"
             />

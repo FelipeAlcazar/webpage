@@ -24,11 +24,11 @@ const MAX_THROW = 3200;
  */
 const AUTO_DOCK_RADIUS = 0.7;
 /** Hueco vacio: la letra en gris, como un hueco por rellenar. */
-const GHOST_COLOR = 'rgba(148, 163, 184, 0.35)';
+const GHOST_COLOR = 'rgba(148, 163, 184, 0.26)';
 /** Hueco en el que encajaria la letra que se lleva, si se soltara ahora. */
-const GHOST_TARGET_COLOR = 'rgba(2, 132, 199, 0.45)';
+const GHOST_TARGET_COLOR = 'rgba(2, 132, 199, 0.34)';
 /** Pulso que sale del hueco de la letra que se lleva. */
-const PULSE_COLOR = 'rgba(2, 132, 199, 0.55)';
+const PULSE_COLOR = 'rgba(2, 132, 199, 0.41)';
 
 /** Entrada: tiempo entre letra y letra, en segundos. */
 const LETTER_STAGGER = 0.045;
@@ -760,9 +760,11 @@ const DraggableHeadline: React.FC<DraggableHeadlineProps> = ({
                     >
                       {letter.char}
                       {dragging === letter.index && (
+                        // Margen a los lados: al animar la opacidad, Safari corta lo
+                        // que la cursiva saca fuera de la caja.
                         <span
                           data-pulse=""
-                          className="absolute inset-0 animate-slot-pulse motion-reduce:hidden"
+                          className="absolute inset-y-0 -inset-x-[0.2em] px-[0.2em] animate-slot-pulse motion-reduce:hidden"
                           style={{ color: PULSE_COLOR }}
                         >
                           {letter.char}
