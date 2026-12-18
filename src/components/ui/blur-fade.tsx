@@ -42,7 +42,14 @@ export default function BlurFade({
   const isInView = !inView || inViewResult;
   const defaultVariants: Variants = {
     hidden: { y: yOffset, opacity: 0, filter: `blur(${blur})` },
-    visible: { y: -yOffset, opacity: 1, filter: `blur(0px)` },
+    visible: {
+      y: -yOffset,
+      opacity: 1,
+      filter: `blur(0px)`,
+      // Un blur(0px) que se queda puesto obliga a componer el elemento aparte
+      // para siempre (y hay decenas, uno con video dentro): al acabar, fuera.
+      transitionEnd: { filter: "none" },
+    },
   };
   const combinedVariants = variant || defaultVariants;
   return (

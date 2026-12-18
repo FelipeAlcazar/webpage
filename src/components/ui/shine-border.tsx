@@ -1,7 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import { cn } from "../../lib/utils"; 
+import { useOnScreen } from "../../lib/use-on-screen";
 
 type TColorProp = string | string[];
 
@@ -22,8 +23,13 @@ export default function ShineBorder({
   className,
   children,
 }: ShineBorderProps) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  // El brillo repinta en cada frame: fuera de pantalla se para.
+  const onScreen = useOnScreen(rootRef);
+
   return (
     <div
+      ref={rootRef}
       style={
         {
           "--border-radius": `${borderRadius}px`,
@@ -44,7 +50,7 @@ export default function ShineBorder({
             "--background-radial-gradient": `radial-gradient(transparent,transparent, ${color instanceof Array ? color.join(",") : color},transparent,transparent)`,
           } as React.CSSProperties
         }
-        className={`pointer-events-none before:bg-shine-size before:absolute before:inset-0 before:aspect-square before:size-full before:rounded-[--border-radius] before:p-[--border-width] before:will-change-[background-position] before:content-[""] before:![-webkit-mask-composite:xor] before:![mask-composite:exclude] before:[background-image:--background-radial-gradient] before:[background-size:300%_300%] before:[mask:--mask-linear-gradient] motion-safe:before:animate-shine`}
+        className={`pointer-events-none before:bg-shine-size before:absolute before:inset-0 before:aspect-square before:size-full before:rounded-[--border-radius] before:p-[--border-width] before:will-change-[background-position] before:content-[""] before:![-webkit-mask-composite:xor] before:![mask-composite:exclude] before:[background-image:--background-radial-gradient] before:[background-size:300%_300%] before:[mask:--mask-linear-gradient] ${onScreen ? "motion-safe:before:animate-shine" : ""}`}
       ></div>
       {children}
     </div>

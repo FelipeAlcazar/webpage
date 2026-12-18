@@ -46,3 +46,17 @@ export const ExpandIcon: React.FC<IconProps> = (props) => (
     <path d="M9 20H5.25A1.25 1.25 0 0 1 4 18.75V15" />
   </Glyph>
 );
+
+/** Flecha lateral, apuntando a la derecha; se gira para la izquierda. */
+export const ChevronIcon: React.FC<IconProps> = (props) => (
+  <Glyph {...props}>
+    <path d="M9.5 5.5 16 12l-6.5 6.5" />
+  </Glyph>
+);
+
+/** Aspa para quitar o cerrar. */
+export const CloseIcon: React.FC<IconProps> = (props) => (
+  <Glyph {...props}>
+    <path d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5" />
+  </Glyph>
+);

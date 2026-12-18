@@ -1,6 +1,30 @@
-import { Project } from '../types';
+import { GalleryClip, Project } from '../types';
+
+const mandoClip = (file: string, label: string, caption: string): GalleryClip => ({
+  label,
+  caption,
+  src: `${process.env.PUBLIC_URL}/projects/into-the-mando/${file}.mp4`,
+  poster: `${process.env.PUBLIC_URL}/projects/into-the-mando/${file}.jpg`,
+});
 
 export const projects: Project[] = [
+  {
+    id: 'into-the-mando',
+    title: 'INTO THE MANDO',
+    featured: true,
+    text: 'Un juego tranquilo de construcción en una isla, inspirado en Animal Crossing, que mezcla pixel art 2D con 3D en Blender. Hecho en Godot y pensado para móviles y PC.',
+    process: 'Yo dirijo y los agentes de IA (Claude Code y Antigravity) hacen casi toda la producción: marco la visión y las prioridades, apruebo los planes, elijo entre alternativas y juzgo jugando si se siente bien. Cada cambio se comprueba solo, con pruebas, bots que juegan y capturas.',
+    image: `${process.env.PUBLIC_URL}/projects/into-the-mando/house-interior.jpg`,
+    technologies: ['Claude', 'Antigravity', 'Godot', 'Blender'],
+    hiddenTechnologies: ['VS Code'],
+    note: 'Título provisional. En desarrollo y con repositorio privado.',
+    gallery: [
+      mandoClip('tree-chop', 'Explorar', 'Combina mecánicas en 2D y 3D: exploras la isla y, al acercarte a algo, juegas en 3D.'),
+      mandoClip('house-interior', 'Decorar y construir', 'Fabrica muebles y herramientas con lo que recoges.'),
+      mandoClip('set-sail', 'Navegar', 'Construye un barco y zarpa. La brújula te devuelve a casa.'),
+      mandoClip('deck-fishing', 'Pescar', 'Pesca en primera persona desde la cubierta. Si recoges muy fuerte, el sedal se rompe.'),
+    ]
+  },
   {
     id: 'posttopia',
     title: 'PostTopia - NTTData',
@@ -46,6 +70,25 @@ export const projects: Project[] = [
     technologies: ['Visual Studio', 'C#', 'Windows']
   },
   {
+    id: 'mulsurv',
+    title: 'MulSurv',
+    text: 'Un juego inspirado en Vampire Survivors con modos de juego para un jugador y multijugador. Presenta un estilo pixel-like con personajes inspirados en elementos multimedia.',
+    image: `${process.env.PUBLIC_URL}/MultSurv-Logo.png`,
+    link: 'https://github.com/FelipeAlcazar/MulSurv',
+    technologies: ['GitHub Copilot', 'VS Code', 'Python'],
+    // Casi 16:10: recortado a 16:9 perderia las vidas y la puntuacion.
+    galleryRatio: '800 / 506',
+    galleryBackdrop: '#14301f',
+    gallery: [
+      {
+        label: 'Partida',
+        caption: 'Sobrevive a las oleadas y elige una mejora cada vez que subes de nivel.',
+        src: `${process.env.PUBLIC_URL}/projects/mulsurv/gameplay.mp4`,
+        poster: `${process.env.PUBLIC_URL}/projects/mulsurv/gameplay.jpg`,
+      },
+    ]
+  },
+  {
     id: 'tecweb-lists',
     title: 'SplitList',
     text: 'SplitList es una aplicación web para la gestión de listas de la compra. Permite crear listas, agregar productos, colaborar con otros usuarios mediante websockets y realizar pagos usando la API de Stripe.',
@@ -54,20 +97,12 @@ export const projects: Project[] = [
     technologies: ['VS Code', 'Angular', 'TypeScript', 'Spring Boot', 'Java', 'MySQL'],
   },
   {
-    id: 'mulsurv',
-    title: 'MulSurv',
-    text: 'MulSurv es un juego inspirado en Vampire Survivors con modos de juego para un jugador y multijugador. Presenta un estilo pixel-like con personajes inspirados en elementos multimedia.',
-    image: `${process.env.PUBLIC_URL}/MultSurv-Logo.png`,
-    link: 'https://github.com/FelipeAlcazar/MulSurv',
-    technologies: ['VS Code', 'Python']
-  },
-  {
     id: 'webpage',
     title: 'Página Web Personal',
     text: 'Este proyecto es la propia página que estás visitando. Está construida con React y Tailwind CSS para una experiencia dinámica, responsive y visualmente atractiva.',
     image: `${process.env.PUBLIC_URL}/webpage-logo.png`,
     link: 'https://github.com/FelipeAlcazar/webpage',
-    technologies: ['VS Code', 'React', 'Node.js', 'TypeScript', 'JavaScript', 'Tailwind CSS']
+    technologies: ['Claude', 'VS Code', 'React', 'Node.js', 'TypeScript', 'JavaScript', 'Tailwind CSS']
   }
 
 ];

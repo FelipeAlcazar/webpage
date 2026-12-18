@@ -7,6 +7,10 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
+/** Lo que se ensena en la tarjeta y lo que solo cuenta para buscar. */
+export const usesTechnology = (project: Project, technology: string): boolean =>
+  project.technologies.includes(technology) || !!project.hiddenTechnologies?.includes(technology);
+
 export const filterProjectsByTechnologies = (
   projects: Project[], 
   selectedTechnologies: string[]
@@ -15,7 +19,7 @@ export const filterProjectsByTechnologies = (
     return projects;
   }
   return projects.filter(project => 
-    selectedTechnologies.some(tech => project.technologies.includes(tech))
+    selectedTechnologies.some(tech => usesTechnology(project, tech))
   );
 };
 

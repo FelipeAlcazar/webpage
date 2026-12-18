@@ -13,13 +13,26 @@ import ExperienceCards from "./components/ui/experience-cards";
 import Tilt from "./components/ui/tilt";
 import ZoomableImage from "./components/ui/zoomable-image";
 import InteractiveText from "./components/ui/interactive-text";
+import ProjectShowcase from "./components/ui/project-showcase";
+import ProjectClipCard from "./components/ui/project-clip-card";
 import { buildBio } from "./data/bio";
-import { filterProjectsByTechnologies, calculateAge } from "./lib/utils";
+import { cn, filterProjectsByTechnologies, calculateAge } from "./lib/utils";
+
+/**
+ * MulSurv ocupa dos huecos y va con SplitList a su derecha. Con cuatro huecos
+ * por fila se quedan en su sitio y MulSurv cae en el centro; con los demas
+ * anchos se van al final, que es donde las filas salen completas o centradas.
+ * Se mide la rejilla y no la ventana, para que no cuente la barra de scroll:
+ * cuatro huecos de 24rem con su separacion son 1656px, y cinco, 2080px.
+ */
+const WIDE_ROW_IDS = ['mulsurv', 'tecweb-lists'];
+const WIDE_ROW_ORDER = 'order-1 [@container_(min-width:1656px)_and_(max-width:2079px)]:order-none';
 
 const App: React.FC = () => {
   const [showArrow, setShowArrow] = useState<boolean>(false);
   const [selectedTechnologies, setSelectedTechnologies] = useState<string[]>([]);
   const dockRef = useRef<HTMLDivElement>(null);
+  const heroArenaRef = useRef<HTMLDivElement>(null);
 
   const filteredProjects = filterProjectsByTechnologies(projects, selectedTechnologies);
 
@@ -87,16 +100,20 @@ const App: React.FC = () => {
 
   return (
     <div className="App h-full">
-  <ShineBorder className="relative z-20 p-4 w-full h-screen flex justify-center items-center shadow-[0_14px_28px_-14px_rgba(15,23,42,0.28)]" borderWidth={3} color="#0284c7">
+  <ShineBorder className="relative z-20 p-4 w-full h-screen overflow-hidden flex justify-center items-center shadow-[0_14px_28px_-14px_rgba(15,23,42,0.28)]" borderWidth={3} color="#0284c7">
         <BackgroundBeams className="absolute inset-0 z-0" />
+        {/* Zona por la que pueden caer las letras del titular: acaba por encima del dock. */}
+        <div ref={heroArenaRef} aria-hidden="true" className="pointer-events-none absolute inset-x-3 top-3 bottom-24" />
         <div className="relative z-10 flex flex-col justify-center items-center min-h-full">
           <div className="flex-grow flex flex-col justify-center items-center lg:flex-row">
             <div className="flex flex-col lg:flex-row items-center">
             <DraggableHeadline
+              arenaRef={heroArenaRef}
               label="Hola, soy Felipe Alcázar"
               segments={[
-                { text: "Hola, soy ", className: "text-black opacity-75" },
-                { text: "Felipe Alcázar", className: "text-sky-600 font-semibold italic opacity-75" },
+                { text: "Hola, ", className: "text-black opacity-75" },
+                { text: "soy ", className: "text-black opacity-75" },
+                { text: "Felipe Alcázar", className: "text-sky-600 font-semibold italic opacity-75", entrance: "impact" },
               ]}
               className="px-4 text-center text-5xl sm:text-6xl md:text-7xl lg:text-7xl xl:text-8xl leading-tight sm:leading-snug md:leading-normal lg:leading-relaxed xl:leading-loose lg:text-left"
             />
@@ -155,12 +172,24 @@ const App: React.FC = () => {
           selectedTechnologies={selectedTechnologies}
           onFilterChange={handleFilterChange}
         />
-        <div className="flex flex-wrap justify-center items-center bg-gray-100 m-0 p-0 text-center gap-10 gap-y-0">
-          {filteredProjects.map((project) => (
-            <BlurFade key={project.id} inView={true} delay={0.2}>
-              <CardContainer className="cursor-pointer mx-auto" containerClassName="w-full max-w-sm sm:max-w-xs lg:max-w-none">
+        <div className="flex flex-wrap justify-center items-center bg-gray-100 m-0 p-0 text-center gap-10 gap-y-0 select-none [container-type:inline-size]">
+          {filteredProjects.map((project) => project.featured ? (
+            <BlurFade key={project.id} inView={true} delay={0.2} className="mb-4 mt-8 w-full px-4 sm:px-6">
+              <Tilt maxTilt={2.5} hoverScale={1.005} className="mx-auto w-full max-w-6xl">
+                <ProjectShowcase project={project} technologies={technologies} />
+              </Tilt>
+            </BlurFade>
+          ) : project.gallery ? (
+            <BlurFade key={project.id} inView={true} delay={0.2} className={cn("max-w-full py-10 max-sm:px-4", WIDE_ROW_IDS.includes(project.id) && WIDE_ROW_ORDER)}>
+              <Tilt maxTilt={2.5} hoverScale={1.01}>
+                <ProjectClipCard project={project} technologies={technologies} />
+              </Tilt>
+            </BlurFade>
+          ) : (
+            <BlurFade key={project.id} inView={true} delay={0.2} className={cn("max-w-full max-sm:px-4", WIDE_ROW_IDS.includes(project.id) && WIDE_ROW_ORDER)}>
+              <CardContainer className="cursor-pointer mx-auto max-sm:w-full" containerClassName="w-full max-w-sm sm:max-w-xs lg:max-w-none">
                 <a href={project.link} target="_blank" rel="noopener noreferrer" className="w-full h-full">
-                  <CardBody className="bg-white shadow-lg rounded-2xl overflow-hidden">
+                  <CardBody className="max-w-full bg-white shadow-lg rounded-2xl overflow-hidden">
                     <CardItem 
                       translateZ={50} 
                       title={project.title} 

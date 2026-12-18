@@ -9,10 +9,14 @@ const RADIUS = 150;
 /** Cuanto crece la letra justo bajo el puntero. 1 = nada. */
 const MAX_SCALE = 1.14;
 
-/** Color en reposo y color encendido, para texto normal y para destacado. */
+/**
+ * Color en reposo y color encendido, para texto normal y para destacado. El
+ * normal se enciende en azul; el destacado, que ya es azul, en turquesa
+ * (cyan-500): oscurecerlo lo acercaba al negro y no se notaba.
+ */
 const TONES = {
   normal: { from: [15, 23, 42], to: [2, 132, 199] },
-  accent: { from: [2, 132, 199], to: [12, 74, 110] },
+  accent: { from: [2, 132, 199], to: [6, 182, 212] },
 } as const;
 
 /** Mezcla dos colores. `amount` 0 deja el primero, 1 deja el segundo. */

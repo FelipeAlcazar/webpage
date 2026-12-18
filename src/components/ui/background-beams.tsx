@@ -1,11 +1,16 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { cn } from "../../lib/utils";
+import { useOnScreen } from "../../lib/use-on-screen";
 
 export const BackgroundBeams = React.memo(
   ({ className }: { className?: string }) => {
     const [paths, setPaths] = useState<string[]>([]);
+    const rootRef = useRef<HTMLDivElement>(null);
+    // Los rayos se animan sin parar: fuera de pantalla se desmontan, que es lo
+    // que detiene la animacion.
+    const onScreen = useOnScreen(rootRef);
 
     useEffect(() => {
       const basePaths = [
@@ -57,6 +62,7 @@ export const BackgroundBeams = React.memo(
 
     return (
       <div
+        ref={rootRef}
         className={cn(
           "absolute h-full w-full inset-0 [mask-size:40px] [mask-repeat:no-repeat] flex items-center justify-center",
           className
@@ -77,7 +83,7 @@ export const BackgroundBeams = React.memo(
             strokeWidth="1"
           ></path>
 
-          {paths.map((path, index) => (
+          {onScreen && paths.map((path, index) => (
             <motion.path
               key={`path-` + index}
               d={path}

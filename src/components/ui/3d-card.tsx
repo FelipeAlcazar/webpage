@@ -191,7 +191,9 @@ export const CardItem = ({
       </div>
       <div
         className={cn(
-          "absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 transition-opacity duration-300",
+          // `w-max`: anclada en left-1/2, la fila solo tendria media tarjeta de
+          // ancho y con muchas tecnologias encogeria los iconos.
+          "absolute bottom-4 left-1/2 w-max transform -translate-x-1/2 flex space-x-2 transition-opacity duration-300",
           { "opacity-100 lg:opacity-0": !isMouseEntered && !isClicked, "opacity-100": isMouseEntered || isClicked }
         )}
       >
