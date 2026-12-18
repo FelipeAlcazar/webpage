@@ -162,6 +162,21 @@ describe('DraggableHeadline', () => {
     expect(letters[2]).toHaveClass('text-sky-600');
   });
 
+  it('da a la caja de cada letra margen para lo que sobresale de la cursiva', () => {
+    // Safari recorta una letra a su caja cuando la pinta en una capa aparte
+    // (al moverla, por ejemplo). El margen no debe ensanchar la letra ni lo
+    // que se puede tocar de ella.
+    const { container } = render(<DraggableHeadline segments={segments} label="Abcd" />);
+
+    letterNodes(container).forEach((letter) => {
+      expect(letter.firstElementChild).toHaveClass(
+        'px-[0.3em]',
+        '-mx-[0.3em]',
+        'pointer-events-none'
+      );
+    });
+  });
+
   it('separa la animacion de entrada de la letra que se mueve', () => {
     // Una animacion CSS con relleno manda sobre el transform en linea: si
     // estuvieran en el mismo nodo, las letras no se moverian.

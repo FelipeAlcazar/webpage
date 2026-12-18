@@ -29,6 +29,11 @@ const GHOST_COLOR = 'rgba(148, 163, 184, 0.26)';
 const GHOST_TARGET_COLOR = 'rgba(2, 132, 199, 0.34)';
 /** Pulso que sale del hueco de la letra que se lleva. */
 const PULSE_COLOR = 'rgba(2, 132, 199, 0.41)';
+/*
+ * Sitio para lo que la cursiva saca fuera de la caja. Safari recorta a la caja
+ * todo lo que pinta en una capa aparte: una letra que se mueve, se desvanece
+ * o emite pulsos.
+ */
 
 /** Entrada: tiempo entre letra y letra, en segundos. */
 const LETTER_STAGGER = 0.045;
@@ -754,17 +759,15 @@ const DraggableHeadline: React.FC<DraggableHeadlineProps> = ({
                       data-ghost=""
                       className={cn(
                         letter.className,
-                        'pointer-events-none absolute inset-0 transition-[transform,color] duration-150'
+                        'pointer-events-none absolute inset-y-0 -inset-x-[0.3em] px-[0.3em] transition-[transform,color] duration-150'
                       )}
                       style={{ color: GHOST_COLOR }}
                     >
                       {letter.char}
                       {dragging === letter.index && (
-                        // Margen a los lados: al animar la opacidad, Safari corta lo
-                        // que la cursiva saca fuera de la caja.
                         <span
                           data-pulse=""
-                          className="absolute inset-y-0 -inset-x-[0.2em] px-[0.2em] animate-slot-pulse motion-reduce:hidden"
+                          className="absolute inset-0 px-[0.3em] animate-slot-pulse motion-reduce:hidden"
                           style={{ color: PULSE_COLOR }}
                         >
                           {letter.char}
@@ -813,7 +816,11 @@ const DraggableHeadline: React.FC<DraggableHeadlineProps> = ({
                         letter.className
                       )}
                     >
-                      {letter.char}
+                      {/* El margen va en una capa de dentro para que la letra ni se
+                          ensanche ni cambie lo que se puede tocar de ella. */}
+                      <span className="pointer-events-none -mx-[0.3em] inline-block px-[0.3em]">
+                        {letter.char}
+                      </span>
                     </span>
                     )}
                   </span>
