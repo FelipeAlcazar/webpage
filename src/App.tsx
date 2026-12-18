@@ -122,25 +122,27 @@ const App: React.FC = () => {
             />
             </div>
           </div>
-          {showArrow && (
-            <FaArrowUp 
-              className="text-4xl cursor-pointer animate-bounce fixed bottom-4 right-4 text-black" 
-              onClick={scrollToTop} 
-            />
-          )}
-          <Dock ref={dockRef} className="fixed bottom-0 left-0 right-0 mx-auto mb-4">
-            <DockIcon className="bg-black" onClick={handleGithubClick} title="GitHub">
-              <FaGithub className="text-white" size={24} />
-            </DockIcon>
-            <DockIcon className="bg-blue-500" onClick={handleLinkedInClick} title="LinkedIn">
-              <FaLinkedin className="text-white" size={24} />
-            </DockIcon>
-            <DockIcon className="bg-red-500" onClick={handlePortfolioClick} title="Portfolio">
-              <FaFileAlt className="text-white" size={24} />
-            </DockIcon>
-          </Dock>
         </div>
       </ShineBorder>
+      {/* Fuera de la portada: Safari en iOS puede recortar lo fijo con la caja de un
+          contenedor con `overflow-hidden`, y el dock se metia por abajo al bajar. */}
+      {showArrow && (
+        <FaArrowUp 
+          className="text-4xl cursor-pointer animate-bounce fixed bottom-4 right-4 z-30 text-black" 
+          onClick={scrollToTop} 
+        />
+      )}
+      <Dock ref={dockRef} className="fixed bottom-0 left-0 right-0 z-30 mx-auto mb-4">
+        <DockIcon className="bg-black" onClick={handleGithubClick} title="GitHub">
+          <FaGithub className="text-white" size={24} />
+        </DockIcon>
+        <DockIcon className="bg-blue-500" onClick={handleLinkedInClick} title="LinkedIn">
+          <FaLinkedin className="text-white" size={24} />
+        </DockIcon>
+        <DockIcon className="bg-red-500" onClick={handlePortfolioClick} title="Portfolio">
+          <FaFileAlt className="text-white" size={24} />
+        </DockIcon>
+      </Dock>
   <section className="relative min-h-screen flex flex-col justify-center bg-gray-100 overflow-hidden m-0 p-4 sm:p-6 xl:p-12">
         <div className="w-full max-w-6xl mx-auto px-4 md:px-6 pt-4">
           <div className="flex flex-col lg:flex-row items-center justify-center">
